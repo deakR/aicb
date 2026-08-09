@@ -1,0 +1,17 @@
+{
+  "/bot": {
+    "target": "http://127.0.0.1:8030",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api": {
+    "target": "http://127.0.0.1:8030",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/search": {
+    "target": "http://127.0.0.1:8030",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Medvibes chat widget shell: <app-root> bootstrap target and dev-only preview styles. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AngularApp</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    /* Local dev/demo shell only — matches the chat panel's own background so
+       the widget doesn't float on blank white while previewing standalone.
+       Not shipped as part of the embed: mv.staging.ndz.co.in supplies its own
+       page background, which this file has no part in. */
+    html, body {
+      margin: 0;
+      background: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #020617; }
+    }
+  </style>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+backend/server.out.log
+backend/server.err.log
+frontend/vite.out.log
+frontend/vite.err.log
+
+references/

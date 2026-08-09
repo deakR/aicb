@@ -1,0 +1,9 @@
+/* Root widget layout styles. */
+.quick-actions-rail {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.quick-actions-rail::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "aicb-backend",
+  "version": "1.0.0",
+  "description": "Medvibes AI Chatbot backend - Express, TypeScript, local Ollama inference",
+  "main": "dist/bot.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').cpSync('src/data','dist/data',{recursive:true})\"",
+    "start": "node dist/bot.js",
+    "dev": "tsx watch src/bot.ts",
+    "update-locations": "tsx src/scripts/updateLocations.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "fuse.js": "^7.4.1",
+    "node-cache": "^5.1.2",
+    "p-limit": "^7.3.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.1",
+    "jszip": "^3.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
