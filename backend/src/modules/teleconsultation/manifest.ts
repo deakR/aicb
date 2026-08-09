@@ -16,6 +16,7 @@ export const TeleconsultationManifest: FlowManifest = {
     title: "Video Consultation",
     icon: "📹",
     quickActionLabel: "Video Consultation",
+    exampleQuery: "video consultation with a cardiologist",
     pickerStepLabel: "Select Doctor",
     detailsStepLabel: "Details & Slot",
     expectedSteps: 5,

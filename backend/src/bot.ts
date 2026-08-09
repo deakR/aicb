@@ -134,6 +134,9 @@ app.get("/api/modules", (_req: Request, res: Response) => {
       label: mod.manifest!.ui!.quickActionLabel,
       icon: mod.manifest!.ui!.icon || "",
       title: mod.manifest!.ui!.title,
+      // Sample phrasing for the help panel. Deliberately not `query`, which the
+      // quick-action buttons treat as "send this message immediately".
+      example: mod.manifest!.ui!.exampleQuery || mod.examples?.[0]?.input,
     }));
   return res.json({ results: modules });
 });
@@ -189,14 +192,31 @@ app.post("/api/logout", async (req: Request, res: Response) => {
   return res.json({ success: true });
 });
 
-// used on page refresh
+// The frontend restores the signed-in user from storage, which outlives the
+// server's in-memory session. It calls this on startup to find out whether the
+// session is still real, so the header cannot claim a login the backend lost.
+app.get("/api/session", async (req: Request, res: Response) => {
+  const sessionId = (req.headers["x-session-id"] as string) || "anonymous";
+  const session = getUserSession(sessionId);
+  if (!session) {
+    return res.status(401).json({ authenticated: false });
+  }
+  return res.json({
+    authenticated: true,
+    user: { name: session.name, userId: session.userId },
+  });
+});
+
+// Called on page refresh. Flow state itself lives client-side and is echoed
+// back per turn, so the only thing to reset here is activeDomain — otherwise a
+// reload looks to the domain guard like the user switched domains mid-booking.
 app.post("/api/clear-flow", async (req: Request, res: Response) => {
   const sessionId = (req.headers["x-session-id"] as string) || "anonymous";
   const session = getUserSession(sessionId);
-  if (session && session.activeFlow) {
-    delete session.activeFlow;
+  if (session?.activeDomain) {
+    session.activeDomain = undefined;
     saveUserSession(sessionId, session);
-    logger.info("[UserSession] Cleared active flow on refresh", { sessionId });
+    logger.info("[UserSession] Cleared active domain on refresh", { sessionId });
   }
   return res.json({ success: true });
 });

@@ -28,7 +28,7 @@ no user message is sent to a third-party LLM provider.
 ```
 ┌────────────────────┐         ┌──────────────────────┐        ┌─────────────────┐
 │  Angular 22 SPA    │  /bot   │  Express 5 backend   │        │  Ollama         │
-│  chat + block UI   │────────▶│  intent → flow → API │───────▶│  qwen2.5:3b     │
+│  chat + block UI   │────────▶│  intent → flow → API │───────▶│  qwen2.5:1.5b   │
 └────────────────────┘         └──────────┬───────────┘        └─────────────────┘
                                           │
                                           ▼
@@ -155,14 +155,14 @@ Launch Ollama once from Applications so the background service starts.
 
 ### 3. Pull the model
 
-This downloads roughly 2 GB and only needs doing once:
+This downloads roughly 1 GB and only needs doing once:
 
 ```bash
-ollama pull qwen2.5:3b
+ollama pull qwen2.5:1.5b
 ```
 
 Check that Ollama is serving and the model is present — this should list
-`qwen2.5:3b`:
+`qwen2.5:1.5b`:
 
 ```bash
 ollama list
@@ -215,7 +215,7 @@ processes must be running for the chat to work.
 | Symptom | Cause and fix |
 | --- | --- |
 | Backend starts, but every message returns a fallback reply | Ollama is not reachable. Check `ollama list`; on Linux, `sudo systemctl start ollama` |
-| `model "qwen2.5:3b" not found` | Step 3 was skipped or the pull failed — re-run `ollama pull qwen2.5:3b` |
+| `model "qwen2.5:1.5b" not found` | Step 3 was skipped or the pull failed — re-run `ollama pull qwen2.5:1.5b` |
 | First reply is very slow, or times out | The model loads into memory on first use. On slow hardware raise `OLLAMA_TIMEOUT_MS` |
 | Angular CLI refuses to install, or `npm error engine` | Node is too old — see step 1; Node 20 is not supported |
 | Chat UI loads but every request 404s or 500s | The backend is not running, or not on 8030. Check `curl http://localhost:8030/health` |
@@ -249,7 +249,7 @@ the defaults below are what the app uses with no `.env` file present.
 | `API_BASE_URL` | `https://api2.mv.staging.ndz.co.in` | Medvibes API root |
 | `CLIENT_BASE_URL` | `https://mv.staging.ndz.co.in` | Used to build checkout / receipt links |
 | `OLLAMA_URL` | `http://localhost:11434/api/chat` | Local inference endpoint |
-| `OLLAMA_MODEL` | `qwen2.5:3b` | Any Ollama chat model |
+| `OLLAMA_MODEL` | `qwen2.5:1.5b` | Any Ollama chat model |
 | `OLLAMA_TIMEOUT_MS` | `300000` | Raise on slow hardware |
 | `PORT` | `8030` | Backend listen port |
 | `LOG_LEVEL` | `info` | `debug` \| `info` \| `warn` \| `error` |

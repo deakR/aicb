@@ -48,6 +48,10 @@ export interface FlowManifestUi {
   expectedSteps?: number;
   /** Text of the home-screen quick-action button. Omit for no button. */
   quickActionLabel?: string;
+  /** Sample phrasing shown in the help panel. Must name records that really
+   *  exist in the catalogue, since tapping it runs the query for real. Falls
+   *  back to the module's first LLM example when unset. */
+  exampleQuery?: string;
 }
 
 // per-module NLU config, keeps a module's language handling inside its own folder instead of intentPipeline.ts

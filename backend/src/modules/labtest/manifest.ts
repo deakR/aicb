@@ -27,6 +27,7 @@ export const LabTestManifest: FlowManifest = {
     title: "Lab Test",
     icon: "🧪",
     quickActionLabel: "Book Lab Test",
+    exampleQuery: "book a blood test at Rain and Shine",
     pickerStepLabel: "Select Test",
     expectedSteps: 5,
   },

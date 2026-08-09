@@ -28,6 +28,7 @@ export class ChatService {
   readonly isDarkMode = signal(true);
   readonly isLoading = signal(false);
   readonly showCloseDialog = signal(false);
+  readonly helpOpen = signal(false);
   readonly showSuccessEvent = signal(false);
   // set briefly when a click is dropped because a previous request is still in flight,
   // so it looks like "still working" instead of a bug
@@ -57,6 +58,7 @@ export class ChatService {
 
 
   constructor() {
+    this.authService.validateSession(this.sessionId);
     this.initGreeting();
     this.clearBackendFlow();
     this.requestUserLocation();

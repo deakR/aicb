@@ -9,7 +9,6 @@ export interface UserSession {
   name: string;
   loggedInAt: number;
   activeDomain?: string;
-  activeFlow?: any; // Legacy compatibility property for /api/clear-flow endpoint
 }
 
 // 6-hour TTL matches the auth JWT expiry

@@ -23,6 +23,37 @@ export class AuthService {
     }
   }
 
+  /**
+   * The restored user above is only a guess — localStorage outlives both the
+   * tab's sessionId and the backend's in-memory session. Ask the backend who it
+   * thinks we are and drop the user if it doesn't recognise the session, so the
+   * header never shows a login that cannot actually book anything.
+   */
+  async validateSession(sessionId: string): Promise<void> {
+    if (!this.currentUser()) return;
+    try {
+      const res = await fetch('/api/session', {
+        headers: { 'x-session-id': sessionId },
+      });
+      if (res.status === 401) {
+        this.currentUser.set(null);
+        localStorage.removeItem('medvibes_user');
+        return;
+      }
+      if (!res.ok) return; // transient failure — keep what we have
+      const data = await res.json();
+      if (data?.authenticated && data.user) {
+        // Trust the backend's copy over the stored one.
+        const merged = { ...this.currentUser()!, ...data.user };
+        this.currentUser.set(merged);
+        localStorage.setItem('medvibes_user', JSON.stringify(merged));
+      }
+    } catch {
+      // Backend unreachable — leave the stored user alone rather than logging
+      // the user out on a blip.
+    }
+  }
+
   async login(email: string, password: string, sessionId: string): Promise<string | null> {
     try {
       const res = await fetch('/api/login', {

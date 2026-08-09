@@ -21,6 +21,7 @@ export const VaccineManifest: FlowManifest = {
     title: "Vaccination",
     icon: "💉",
     quickActionLabel: "Book Vaccination",
+    exampleQuery: "book a covishield vaccine",
     pickerStepLabel: "Select Vaccine",
     expectedSteps: 5,
   },

@@ -36,10 +36,17 @@ export class App implements AfterViewInit, OnDestroy {
     { domain: 'articles', label: 'Health Articles', icon: '📰', query: 'Show health articles' },
   ];
 
-  private readonly bookingActions = signal<Array<{ domain: string; label: string; icon: string; query?: string }>>([]);
+  private readonly bookingActions = signal<Array<{ domain: string; label: string; icon: string; query?: string; example?: string }>>([]);
 
   /** Manifest-advertised booking flows first, then the static utility screens. */
   readonly quickActions = computed(() => [...this.bookingActions(), ...this.utilityActions]);
+
+  /** Booking modules advertise `example`; utility screens only have `query`. */
+  readonly helpExamples = computed(() =>
+    this.quickActions()
+      .map((action) => ({ ...action, example: (action as any).example || action.query }))
+      .filter((action) => !!action.example)
+  );
 
   private async loadBookingActions() {
     try {
@@ -214,6 +221,13 @@ export class App implements AfterViewInit, OnDestroy {
   closeChat() {
     this.chatService.showCloseDialog.set(false);
     this.chatService.isOpen.set(false);
+  }
+
+  async askExample(example?: string) {
+    if (!example) return;
+    this.chatService.helpOpen.set(false);
+    await this.chatService.sendMessage(example);
+    this.scheduleScrollToBottom();
   }
 
   async startQuickAction(domain: string) {

@@ -21,6 +21,7 @@ export const PharmacyManifest: FlowManifest = {
     title: "Medicine Order",
     icon: "💊",
     quickActionLabel: "Order Medicine",
+    exampleQuery: "buy paracetamol",
     pickerStepLabel: "Select Item",
     detailsStepLabel: "Quantity",
     expectedSteps: 5,

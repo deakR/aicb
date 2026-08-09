@@ -22,6 +22,7 @@ export const DoctorManifest: FlowManifest = {
     title: "Doctor Appointment",
     icon: "🩺",
     quickActionLabel: "Find Doctor",
+    exampleQuery: "i need a cardiologist",
     pickerStepLabel: "Select Doctor",
     detailsStepLabel: "Details & Slot",
     expectedSteps: 5,

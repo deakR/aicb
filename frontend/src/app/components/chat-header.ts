@@ -21,6 +21,9 @@ import { AuthService } from '../services/auth.service';
       </div>
 
       <div class="flex items-center gap-1.5">
+        <button (click)="chatService.helpOpen.set(true)" class="w-7.5 h-7.5 rounded-xl flex items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition duration-200 active:scale-90 cursor-pointer border-none bg-transparent" title="How to ask" aria-label="How to ask">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
         <button (click)="toggleTheme()" class="w-7.5 h-7.5 rounded-xl flex items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition duration-200 active:scale-90 cursor-pointer border-none bg-transparent" title="Toggle Theme">
           <ng-container *ngIf="chatService.isDarkMode(); else lightIcon">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
