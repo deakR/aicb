@@ -58,8 +58,15 @@ export class ChatService {
 
 
   constructor() {
-    this.authService.validateSession(this.sessionId);
     this.initGreeting();
+    this.authService.validateSession(this.sessionId).then(() => {
+      // Only refresh the greeting if the user hasn't started chatting yet —
+      // session validation can invalidate the stale cached user this.initGreeting()
+      // optimistically greeted, and the header would otherwise disagree with it.
+      if (this.messages().length <= 1) {
+        this.initGreeting();
+      }
+    });
     this.clearBackendFlow();
     this.requestUserLocation();
   }
